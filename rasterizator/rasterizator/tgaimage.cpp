@@ -2,10 +2,6 @@
 #include <cstring>
 #include <utility>
 #include "tgaimage.h"
-#include <Windows.h>
-#include <gdiplus.h>
-
-#pragma comment(lib, "gdiplus.lib")
 
 TGAImage::TGAImage(const int w, const int h, const int bpp, TGAColor c) : w(w), h(h), bpp(bpp), data(w*h*bpp, 0) {
     for (int j=0; j<h; j++)
@@ -105,36 +101,6 @@ bool TGAImage::load_rle_data(std::ifstream &in) {
         }
     } while (currentpixel < pixelcount);
     return true;
-}
-
-bool TGAImage::write_png_file(const wchar_t* filename) const {
-    if (w <= 0 || h <= 0) return false;
-
-    std::vector<std::uint8_t> pixels(static_cast<size_t>(w) * h * 4);
-    for (int y = 0; y < h; ++y) {
-        for (int x = 0; x < w; ++x) {
-            const TGAColor color = get(x, h - 1 - y);
-            const size_t offset = (static_cast<size_t>(y) * w + x) * 4;
-            pixels[offset] = color[0];
-            pixels[offset + 1] = bpp == GRAYSCALE ? color[0] : color[1];
-            pixels[offset + 2] = bpp == GRAYSCALE ? color[0] : color[2];
-            pixels[offset + 3] = bpp == RGBA ? color[3] : 255;
-        }
-    }
-
-    Gdiplus::GdiplusStartupInput startup;
-    ULONG_PTR token = 0;
-    if (Gdiplus::GdiplusStartup(&token, &startup, nullptr) != Gdiplus::Ok) return false;
-
-    // идентификатор встроенного кодировщика PNG в Windows
-    const CLSID pngEncoder = {0x557cf406, 0x1a04, 0x11d3, {0x9a, 0x73, 0x00, 0x00, 0xf8, 0x1e, 0xf3, 0x2e}};
-    Gdiplus::Status status;
-    {
-        Gdiplus::Bitmap bitmap(w, h, w * 4, PixelFormat32bppARGB, pixels.data());
-        status = bitmap.Save(filename, &pngEncoder);
-    }
-    Gdiplus::GdiplusShutdown(token);
-    return status == Gdiplus::Ok;
 }
 
 bool TGAImage::write_tga_file(const std::string filename, const bool vflip, const bool rle) const {

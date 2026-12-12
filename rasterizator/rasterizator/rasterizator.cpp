@@ -118,8 +118,8 @@ int main() {
   }
 
   delete[] zbuffer;
-  if (!image.write_png_file(L"output.png")) {
-    std::cerr << "Failed to write output.png\n";
+  if (!image.write_tga_file("output.tga", true, false)) {
+    std::cerr << "Failed to write output.tga\n";
     return 1;
   }
   return 0;
