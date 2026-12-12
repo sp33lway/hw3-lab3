@@ -1,9 +1,5 @@
 #pragma once
 #include <cmath>
-#include <algorithm>
-#include "tgaimage.h"
-
-struct IShader;
 
 template<typename T>
 struct Vec2 {
@@ -156,5 +152,3 @@ struct Mat4 {
         return res;
     }
 };
-
-void triangle(Vec3f* pts, IShader& shader, TGAImage& image, float* zbuffer, int width, int height);

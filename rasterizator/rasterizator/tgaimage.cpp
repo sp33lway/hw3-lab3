@@ -1,8 +1,8 @@
 #include <iostream>
 #include <cstring>
+#include <utility>
 #include "tgaimage.h"
 #include <Windows.h>
-#include <objidl.h>
 #include <gdiplus.h>
 
 #pragma comment(lib, "gdiplus.lib")
@@ -214,7 +214,7 @@ TGAColor TGAImage::get(const int x, const int y) const {
 
 void TGAImage::set(int x, int y, const TGAColor &c) {
     if (!data.size() || x<0 || y<0 || x>=w || y>=h) return;
-    memcpy(data.data()+(x+y*w)*bpp, c.bgra, bpp);
+    std::memcpy(data.data()+(x+y*w)*bpp, c.bgra, bpp);
 }
 
 void TGAImage::flip_horizontally() {

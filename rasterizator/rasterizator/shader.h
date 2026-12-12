@@ -5,6 +5,7 @@
 
 #include "geometry.h"
 #include "camera.h"
+#include "tgaimage.h"
 #include <assimp/scene.h>
 
 struct IShader {
